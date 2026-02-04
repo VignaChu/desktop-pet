@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>my.plugin</groupId>
+  <artifactId>my-pet-plugin</artifactId>
+  <version>1.0.0</version>
+  <name>DesktopPet Plugin Template</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+
+    <!-- 你插件想用什么依赖，就在这里锁版本，然后打进 fat-jar -->
+    <jackson.version>2.15.2</jackson.version>
+    <ikonli.version>12.3.1</ikonli.version>
+    <javafx.version>17.0.6</javafx.version>
+  </properties>
+
+  <dependencies>
+    <!-- 宿主 API：仓库内开发用 systemPath 引用本地构建产物（先在主程序目录执行 mvn -DskipTests package） -->
+    <dependency>
+      <groupId>fun.vignachu</groupId>
+      <artifactId>desktop-pet</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/../../target/desktop-pet-1.0.jar</systemPath>
+    </dependency>
+
+    <!-- JavaFX 类型：只用于编译期。运行时由宿主提供。 -->
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <version>${javafx.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- 示例：Jackson（会被 shade 打进插件 jar，插件无需宿主提供） -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
+
+    <!-- 示例：Ikonli（会被 shade 打进插件 jar，插件无需宿主提供） -->
+    <dependency>
+      <groupId>org.kordamp.ikonli</groupId>
+      <artifactId>ikonli-javafx</artifactId>
+      <version>${ikonli.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.kordamp.ikonli</groupId>
+      <artifactId>ikonli-fontawesome5-pack</artifactId>
+      <version>${ikonli.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
+          <encoding>${project.build.sourceEncoding}</encoding>
+        </configuration>
+      </plugin>
+
+      <!-- 输出 fat-jar：插件完全自带第三方依赖 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.5.1</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <shadedArtifactAttached>false</shadedArtifactAttached>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <minimizeJar>false</minimizeJar>
+
+              <!-- 保留 ServiceLoader 配置：META-INF/services/... -->
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
+              </transformers>
+
+              <!-- 不把宿主 API / JavaFX 打进插件里 -->
+              <artifactSet>
+                <excludes>
+                  <exclude>fun.vignachu:desktop-pet</exclude>
+                  <exclude>org.openjfx:javafx-*</exclude>
+                </excludes>
+              </artifactSet>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

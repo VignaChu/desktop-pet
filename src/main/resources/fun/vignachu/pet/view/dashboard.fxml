@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="600.0" prefWidth="800.0"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fun.vignachu.pet.controller.DashboardController">
+
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+
+            <!-- ================= Tab 1: 主页 (详细信息与插件挂载点) ================= -->
+            <Tab text="主页">
+                <HBox spacing="20">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                    <!-- 左侧：预览图与安装区 -->
+                    <VBox spacing="15" prefWidth="300" alignment="TOP_CENTER">
+                        <Label text="当前外观" style="-fx-font-weight: bold;"/>
+                        <!-- 预览图 -->
+                        <StackPane style="-fx-border-color: #ddd; -fx-border-width: 1; -fx-background-color: #eee;">
+                            <ImageView fx:id="imgPreview" fitWidth="200" fitHeight="200" preserveRatio="true"/>
+                        </StackPane>
+
+                        <Separator/>
+
+                        <Label text="切换外观:"/>
+                        <ComboBox fx:id="comboSkins" maxWidth="Infinity"/>
+
+                        <StackPane fx:id="dropZone" prefHeight="100.0"
+                                   style="-fx-border-color: #aaa; -fx-border-style: dashed; -fx-background-color: #fff; -fx-background-radius: 5;">
+                            <Label text="拖拽安装包到此处" textFill="#888"/>
+                        </StackPane>
+                    </VBox>
+
+                    <Separator orientation="VERTICAL"/>
+
+                    <!-- 右侧：详细信息与状态面板 (插件挂载点) -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="桌宠档案 (Profile)" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                        <GridPane hgap="10" vgap="10">
+                            <columnConstraints>
+                                <!-- ✅ 修复点：删除了这里的 style 属性 -->
+                                <ColumnConstraints minWidth="60" halignment="RIGHT"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <!-- ✅ 修复点：把样式加在 Label 上 -->
+                            <Label text="名称:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <Label fx:id="lblSkinName" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="作者:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <Label fx:id="lblAuthor" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="描述:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                            <Label fx:id="lblDesc" text="-" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <Separator/>
+
+                        <Label text="状态监控 (Live Status)" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <!-- 这里是插件注入状态条的地方 -->
+                        <ScrollPane fitToWidth="true" style="-fx-background-color:transparent;" VBox.vgrow="ALWAYS">
+                            <VBox fx:id="statusContainer" spacing="10" style="-fx-padding: 5;">
+                                <!-- 插件会往这里加东西 -->
+                            </VBox>
+                        </ScrollPane>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- ================= Tab 2: 创作工坊 (可视化配置) ================= -->
+            <Tab text="创作工坊">
+                <VBox>
+                    <!-- 顶部工具栏 -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #f4f4f4;">
+                        <Button fx:id="btnCreateNew" text="+ 新建桌宠" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                        <Separator orientation="VERTICAL"/>
+                        <Label text="当前编辑:"/>
+                        <Label fx:id="lblEditingName" text="未选择" style="-fx-font-weight: bold;"/>
+                        <HBox HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnSaveConfig" text="💾 保存所有更改" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <SplitPane dividerPositions="0.3" VBox.vgrow="ALWAYS">
+                        <items>
+                            <!-- 左侧：动作列表 -->
+                            <VBox>
+                                <Label text="动作列表 (Actions)" style="-fx-padding: 5; -fx-background-color: #eee;"/>
+                                <ListView fx:id="editorActionList" VBox.vgrow="ALWAYS"/>
+                                <HBox spacing="5" style="-fx-padding: 5;">
+                                    <Button text="添加动作" maxWidth="Infinity" HBox.hgrow="ALWAYS" fx:id="btnAddAction"/>
+                                    <Button text="删除" maxWidth="Infinity" HBox.hgrow="ALWAYS" fx:id="btnRemoveAction"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- 右侧：编辑区域 (TabPane 分为基础信息和动作属性) -->
+                            <TabPane>
+                                <!-- 子Tab 1: 基础信息 (Meta) -->
+                                <Tab text="基础信息 (Meta)" closable="false">
+                                    <GridPane hgap="10" vgap="15" style="-fx-padding: 20;">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="80" halignment="RIGHT"/>
+                                            <ColumnConstraints hgrow="ALWAYS"/>
+                                        </columnConstraints>
+
+                                        <Label text="桌宠名称:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="editMetaName" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="作者:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="editMetaAuthor" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="版本:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="editMetaVersion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Label text="描述:" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                                        <TextArea fx:id="editMetaDesc" prefHeight="100" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                        <Label text="注意：修改名称后会创建一个新文件夹，原文件保留。"
+                                               textFill="orange" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                    </GridPane>
+                                </Tab>
+
+                                <!-- 子Tab 2: 动作属性 -->
+                                <Tab text="动作属性 (Action)" closable="false">
+                                    <GridPane vgap="10" hgap="10" style="-fx-padding: 20;">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="80" halignment="RIGHT"/>
+                                            <ColumnConstraints hgrow="ALWAYS"/>
+                                        </columnConstraints>
+
+                                        <Label text="图片前缀:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="editPrefix" promptText="例如: idle_" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="播放速度:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="editSpeed" promptText="0.2" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="触发概率:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <TextField fx:id="editProb" promptText="0.0 - 1.0" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Label text="台词列表:" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                                        <TextArea fx:id="editTexts" prefHeight="150" promptText="每行一句台词" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    </GridPane>
+                                </Tab>
+                            </TabPane>
+                        </items>
+                    </SplitPane>
+                </VBox>
+            </Tab>
+
+            <!-- ================= Tab 3: 插件管理 ================= -->
+            <Tab text="插件管理">
+                <VBox spacing="8" style="-fx-padding: 10;">
+                    <HBox spacing="8">
+                        <Button fx:id="btnReloadPlugins" text="刷新" />
+                        <Button fx:id="btnClearPluginData" text="清空插件数据" />
+                        <Button fx:id="btnUninstallPlugin" text="卸载插件" />
+                        <Button fx:id="btnConfigPlugin" text="配置/编辑" />
+                    </HBox>
+                    <ListView fx:id="pluginListView" VBox.vgrow="ALWAYS" />
+                </VBox>
+            </Tab>
+
+            <!-- ================= Tab 4: 系统日志 ================= -->
+            <Tab text="系统日志">
+                <TextArea fx:id="consoleArea" editable="false" wrapText="true" style="-fx-font-family: 'Consolas';"/>
+            </Tab>
+
+            <!-- ================= Tab 5: 关于 ================= -->
+            <Tab text="关于">
+                <VBox spacing="12" style="-fx-padding: 18;">
+                    <Label fx:id="lblAppName" text="DesktopPet" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="60" halignment="RIGHT"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="版本:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblAppVersion" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="作者:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblAppAuthor" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="简介:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.valignment="TOP"/>
+                        <Label fx:id="lblAppDesc" text="-" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Separator/>
+                    <Label text="提示：版本号来自 pom.properties/Manifest；作者与简介来自 about.properties。" style="-fx-text-fill: #666;" wrapText="true"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>

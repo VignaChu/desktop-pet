@@ -1,0 +1,84 @@
+{
+  "meta" : {
+    "name" : "默认机器人defo",
+    "author" : "Vignachu",
+    "version" : "1.0",
+    "description" : "默认桌宠，并没有故障，也不会集中。"
+  },
+  "global" : {
+    "scale" : 1.0,
+    "behavior" : {
+      "walk_speed_pixel" : 1.5,
+      "idle_to_walk_prob" : 0.4,
+      "walk_to_idle_prob" : 0.6
+    },
+    "default_speed" : 0.2
+  },
+  "actions" : {
+    "IDLE" : {
+      "description" : null,
+      "speed" : 0.2,
+      "sound" : null,
+      "texts" : null,
+      "logic" : {
+        "type" : "loop",
+        "interval" : 8.0,
+        "probability" : 1.0,
+        "initial_delay" : 2.0
+      },
+      "img_prefix" : "idle_"
+    },
+    "WALK_LEFT" : {
+      "description" : null,
+      "speed" : 0.15,
+      "sound" : "sound/move.wav",
+      "texts" : null,
+      "logic" : {
+        "type" : null,
+        "interval" : 5.0,
+        "probability" : 1.0,
+        "initial_delay" : 0.0
+      },
+      "img_prefix" : "walk_left_"
+    },
+    "WALK_RIGHT" : {
+      "description" : null,
+      "speed" : 0.15,
+      "sound" : "sound/move.wav",
+      "texts" : null,
+      "logic" : {
+        "type" : null,
+        "interval" : 5.0,
+        "probability" : 1.0,
+        "initial_delay" : 0.0
+      },
+      "img_prefix" : "walk_right_"
+    },
+    "INTERACT" : {
+      "description" : null,
+      "speed" : 0.1,
+      "sound" : "sound/click.wav",
+      "texts" : [ "收到指令！", "我在听！", "嘿！屏幕很干净了！", "哔？" ],
+      "logic" : {
+        "type" : "instant",
+        "interval" : 5.0,
+        "probability" : 1.0,
+        "initial_delay" : 0.0
+      },
+      "img_prefix" : "interact_"
+    },
+    "DRAG" : {
+      "description" : null,
+      "speed" : 0.1,
+      "sound" : "sound/alarm.wav",
+      "texts" : [ "失重警告！", "放我下来！", "晕晕晕..." ],
+      "logic" : {
+        "type" : "loop",
+        "interval" : 1.5,
+        "probability" : 1.0,
+        "initial_delay" : 0.0
+      },
+      "img_prefix" : "drag_"
+    }
+  }
+}

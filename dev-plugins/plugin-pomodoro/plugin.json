@@ -1,0 +1,11 @@
+{
+  "id": "fun.vignachu.plugin.pomodoro",
+  "name": "番茄钟与专注",
+  "author": "",
+  "releaseDate": "",
+  "repo": "",
+  "description": "番茄钟/专注模式/自动循环与提示。",
+  "dependsOn": [],
+  "jdkModules": ["java.desktop", "java.sql"],
+  "enabledByDefault": true
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "author": "VignaChu",
+    "name": "测试机器人Akong",
+    "version": "1.0",
+    "description": "不会核聚变(注:本皮肤包使用NanoBanana绘制)"
+  },
+  "global": {
+    "scale": 1.0,
+    "behavior": null,
+    "default_speed": 0.2
+  },
+  "actions": {
+    "IDLE": {
+      "speed": 0.15,
+      "sound": null,
+      "texts": [ "你好呀", "在看什么呢？", "好无聊哦..." ],
+      "logic": {
+        "type": "loop",
+        "interval": 5.0,
+        "probability": 1.0,
+        "initial_delay": 0.0
+      },
+      "img_prefix": "idle_"
+    },
+    "WALK": {
+      "speed": 0.2,
+      "sound": null,
+      "texts": [ "溜达溜达", "这儿环境不错" ],
+      "logic": {
+        "type": "move_horizontal",
+        "interval": 3.0,
+        "probability": 0.6,
+        "initial_delay": 2.0
+      },
+      "img_prefix": "walk_"
+    },
+    "DRAG": {
+      "speed": 0.1,
+      "sound": null,
+      "texts": [ "哎呀！放开我！", "快放下，要晕了！" ],
+      "logic": {
+        "type": "follow_cursor",
+        "interval": 0.0,
+        "probability": 1.0,
+        "initial_delay": 0.0
+      },
+      "img_prefix": "drag_"
+    },
+    "CLICK": {
+      "speed": 0.3,
+      "sound": null,
+      "texts": [ "干嘛点我？", "嘿嘿，好痒。" ],
+      "logic": {
+        "type": "play_once",
+        "interval": 0.0,
+        "probability": 1.0,
+        "initial_delay": 0.0
+      },
+      "img_prefix": "preview"
+    }
+  }
+}

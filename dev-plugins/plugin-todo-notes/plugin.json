@@ -1,0 +1,11 @@
+{
+  "id": "fun.vignachu.plugin.todo",
+  "name": "任务小本本",
+  "author": "vignachu",
+  "releaseDate": "",
+  "repo": "",
+  "description": "一个轻量 TODO/提醒/聊天的小插件（支持头像与称呼）。",
+  "dependsOn": [],
+  "jdkModules": ["java.desktop", "java.net.http", "java.sql"],
+  "enabledByDefault": true
+}

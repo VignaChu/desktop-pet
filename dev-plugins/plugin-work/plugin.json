@@ -1,0 +1,11 @@
+{
+  "id": "fun.vignachu.plugin.work",
+  "name": "打工生活",
+  "author": "",
+  "releaseDate": "",
+  "repo": "",
+  "description": "打工赚钱、商店补给、饥饿/疲劳/钱包等状态。",
+  "dependsOn": ["fun.vignachu.plugin.shop"],
+  "jdkModules": ["java.desktop", "java.logging"],
+  "enabledByDefault": true
+}

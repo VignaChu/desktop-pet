@@ -1,0 +1,11 @@
+{
+  "id": "fun.vignachu.plugin.systemhealth",
+  "name": "系统状态与健康",
+  "author": "",
+  "releaseDate": "",
+  "repo": "",
+  "description": "展示 CPU/内存/磁盘等系统状态，并提供简单健康提示。",
+  "dependsOn": [],
+  "jdkModules": ["java.desktop", "java.management", "java.sql", "jdk.management"],
+  "enabledByDefault": true
+}

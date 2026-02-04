@@ -1,0 +1,11 @@
+{
+  "id": "fun.vignachu.plugin.clipboard",
+  "name": "剪贴板管家",
+  "author": "",
+  "releaseDate": "",
+  "repo": "",
+  "description": "剪贴板历史/搜索/收藏/一键回填。",
+  "dependsOn": [],
+  "jdkModules": ["java.desktop", "java.sql"],
+  "enabledByDefault": true
+}

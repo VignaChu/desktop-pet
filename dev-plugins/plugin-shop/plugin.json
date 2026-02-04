@@ -1,0 +1,11 @@
+{
+  "id": "fun.vignachu.plugin.shop",
+  "name": "商店",
+  "author": "",
+  "releaseDate": "",
+  "repo": "",
+  "description": "聚合所有扩展提供的商品，并通过经济服务完成购买。",
+  "dependsOn": [],
+  "jdkModules": ["java.desktop"],
+  "enabledByDefault": true
+}

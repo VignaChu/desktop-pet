@@ -1,0 +1,11 @@
+{
+  "id": "fun.vignachu.plugin.eatfile",
+  "name": "吃文件",
+  "author": "",
+  "releaseDate": "2026-01-30",
+  "repo": "",
+  "description": "把文件拖到桌宠身上：移动到回收站并增加饱食度（依赖打工生活插件）。",
+  "dependsOn": ["fun.vignachu.plugin.work"],
+  "jdkModules": ["java.desktop", "java.sql"],
+  "enabledByDefault": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "my.plugin.template",
+  "name": "插件模板示例",
+  "author": "",
+  "releaseDate": "",
+  "repo": "",
+  "description": "用于快速开始开发 DesktopPet 插件。",
+  "dependsOn": [],
+  "jdkModules": ["java.desktop", "java.sql"],
+  "enabledByDefault": false
+}
